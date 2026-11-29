@@ -195,6 +195,29 @@ nav .btn{padding:11px 15px;border-radius:10px}
 .mini:hover{color:var(--fg);border-color:var(--fg)}
 footer{margin-top:96px;border-top:1px solid var(--line);padding-block:28px 40px;font:400 11px/1.6 var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
+/* games & builds */
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:44px}
+.game{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:var(--surface);overflow:hidden;transition:border-color .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.game:hover{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));transform:translateY(-4px)}
+.game .shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--line);border-bottom:1px solid var(--line)}
+.game .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.game:hover .shot img{transform:scale(1.04)}
+.game .shot span{position:absolute;left:12px;top:12px;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:rgba(8,11,18,.84);color:#fff;border-radius:6px;padding:7px 9px}
+.game .body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 24px;flex:1}
+.game .meta{display:flex;justify-content:space-between;gap:10px;font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.game .meta time{color:var(--muted)}
+.game h3{font:700 clamp(24px,2.8vw,32px)/1.04 var(--display);font-stretch:85%;letter-spacing:-.01em;text-wrap:balance}
+.game p{color:var(--muted);font-size:13.5px;max-width:60ch}
+.game ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.game li{font:400 10.5px/1 var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:7px 8px}
+.game .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px}
+.game .acts .btn{padding:11px 15px}
+.game.feat{grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr}
+.game.feat .shot{aspect-ratio:auto;min-height:100%;border-bottom:0;border-right:1px solid var(--line)}
+.game.feat .body{padding:30px}
+.game.feat h3{font-size:clamp(32px,4.4vw,52px)}
+@media(max-width:820px){.games{grid-template-columns:1fr}.game.feat{grid-template-columns:1fr}.game.feat .shot{aspect-ratio:16/10;border-right:0;border-bottom:1px solid var(--line)}.game.feat .body{padding:22px 22px 24px}}
+
 /* moments wall */
 .wall{columns:3 280px;column-gap:14px;margin-top:44px}
 .m{margin:0 0 14px;break-inside:avoid;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
@@ -220,7 +243,7 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding-block:28px 40px;
 <nav aria-label="Main">
   <a class="logo" href="#top"><i>A</i><span>AEMRAN</span></a>
   <div class="links">
-    <a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#awards">Awards</a><a href="#certificates">Certificates</a><a href="#journey">Journey</a><a href="#moments">Moments</a><a href="#register">Register</a>
+    <a href="#work">Work</a><a href="#games">Games</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#awards">Awards</a><a href="#certificates">Certificates</a><a href="#journey">Journey</a><a href="#moments">Moments</a><a href="#register">Register</a>
   </div>
   <button class="icon" id="theme" aria-label="Toggle light or dark theme">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -251,6 +274,65 @@ footer{margin-top:96px;border-top:1px solid var(--line);padding-block:28px 40px;
     <div class="stage rv" id="stage" tabindex="0" aria-roledescription="carousel" aria-label="Selected work"></div>
     <div class="ctrl"><button class="ar" id="prev" aria-label="Previous project">←</button><div class="dots" id="dots"></div><button class="ar" id="next" aria-label="Next project">→</button></div>
     <div class="caption" aria-live="polite"><h3 id="cTitle"></h3><p id="cDesc"></p></div>
+  </section>
+
+  <section id="games">
+    <div class="head">
+      <div><span class="eyebrow rv">Games &amp; Builds</span><h2 class="rv">Things I Built</h2><p class="lede rv">Browser games and tools I designed and built to teach risk, insurance and takaful. Each one runs on a laptop, phone or tablet with no install.</p></div>
+      <a class="btn rv" href="https://github.com/aemishak" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="games">
+      <article class="game feat rv">
+        <a class="shot" href="https://aemishak.github.io/PROTECTO-/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="game-protecto.jpg" width="1280" height="800" alt="PROTECTO! The Risk Adventure title screen with floating islands and the main menu" loading="lazy"><span>Latest</span></a>
+        <div class="body">
+          <div class="meta"><span>3D platformer · EPPM3573</span><time>Nov 2026</time></div>
+          <h3>PROTECTO! The Risk Adventure</h3>
+          <p>An educational 3D platformer on personal risk management, insurance and takaful, built on Chapter 7 (Personal Risk Management Instruments) of the UKM course EPPM3573. Players pick a character, cross five worlds, beat five bosses and collect the protection that matches each risk. Aligned with SDG 1, 3, 4, 8 and 10.</p>
+          <ul><li>5 worlds · 5 bosses</li><li>4 3D characters</li><li>18 protection instruments</li><li>Global leaderboard (Supabase)</li><li>Local multiplayer</li><li>BM / EN + narration</li><li>Completion certificate</li></ul>
+          <div class="acts"><a class="btn solid" href="https://aemishak.github.io/PROTECTO-/" target="_blank" rel="noopener">Play now ↗</a><a class="btn" href="https://github.com/aemishak/PROTECTO-" target="_blank" rel="noopener">Source code</a></div>
+        </div>
+      </article>
+      <article class="game rv">
+        <a class="shot" href="https://aemishak.github.io/TAKAFUL-SURVIVAL-V1/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="game-takaful-survival.jpg" width="1280" height="800" alt="Takaful Survival start screen with a shield logo and game menu" loading="lazy"><span>Booth game</span></a>
+        <div class="body">
+          <div class="meta"><span>Risk simulation</span><time>Oct 2026</time></div>
+          <h3>Takaful Survival</h3>
+          <p>Mobile-friendly financial risk simulation for the UKM Insurance and Takaful academic booth. Choose one of four characters, spin the Risk Wheel, pick a cover and see whether you survive the shock, scored out of 100. Shows risk pooling, tabarru' and why protection matters.</p>
+          <ul><li>4 characters</li><li>Risk Wheel</li><li>Survival Score /100</li><li>Tabarru' fund demo</li><li>Leaderboard</li></ul>
+          <div class="acts"><a class="btn solid" href="https://aemishak.github.io/TAKAFUL-SURVIVAL-V1/" target="_blank" rel="noopener">Play now ↗</a><a class="btn" href="https://github.com/aemishak/TAKAFUL-SURVIVAL-V1" target="_blank" rel="noopener">Source code</a></div>
+        </div>
+      </article>
+      <article class="game rv">
+        <a class="shot" href="https://aemishak.github.io/TAKAFUL-LIFE-QUEST-/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="game-life-quest.jpg" width="1280" height="800" alt="Takaful Life Quest 3D title screen with a dice and a Start Your Journey button" loading="lazy"><span>Board game</span></a>
+        <div class="body">
+          <div class="meta"><span>3D board game · Three.js</span><time>Oct 2026</time></div>
+          <h3>Takaful Life Quest 3D</h3>
+          <p>A snakes-and-ladders style 3D board game about real-life risk. Good choices, like joining takaful young or disclosing your health facts, climb ladders; delaying cover or cancelling too early sends you down. Roll, face life, stay protected.</p>
+          <ul><li>100-square 3D board</li><li>Ladders, snakes, bonuses</li><li>BM / EN</li><li>Saves progress</li></ul>
+          <div class="acts"><a class="btn solid" href="https://aemishak.github.io/TAKAFUL-LIFE-QUEST-/" target="_blank" rel="noopener">Play now ↗</a><a class="btn" href="https://github.com/aemishak/TAKAFUL-LIFE-QUEST-" target="_blank" rel="noopener">Source code</a></div>
+        </div>
+      </article>
+      <article class="game rv">
+        <a class="shot" href="https://aemishak.github.io/personal-risk-quest-v1/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="game-risk-quest.jpg" width="1280" height="800" alt="Personal Risk Quest title screen with a gold shield logo and floating islands" loading="lazy"><span>Prototype</span></a>
+        <div class="body">
+          <div class="meta"><span>3D platformer</span><time>Oct 2026</time></div>
+          <h3>Personal Risk Quest 3D</h3>
+          <p>The first version of the Risk World platformer that grew into PROTECTO!. Plan, protect and reach your goals across a 3D world, with custom 3D characters, a boss fight and a quick mode for booth visitors.</p>
+          <ul><li>Custom 3D characters</li><li>Boss fight</li><li>Local multiplayer</li><li>BM / EN</li></ul>
+          <div class="acts"><a class="btn solid" href="https://aemishak.github.io/personal-risk-quest-v1/" target="_blank" rel="noopener">Play now ↗</a><a class="btn" href="https://github.com/aemishak/personal-risk-quest-v1" target="_blank" rel="noopener">Source code</a></div>
+        </div>
+      </article>
+      <article class="game rv">
+        <a class="shot" href="https://aemishak.github.io/DHL-Credit-Command-Centre/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="build-dhl-credit.jpg" width="1280" height="800" alt="DHL Credit Command Centre dashboard showing a customer portfolio with credit grades" loading="lazy"><span>Dashboard</span></a>
+        <div class="body">
+          <div class="meta"><span>Credit risk prototype</span><time>Nov 2026</time></div>
+          <h3>DHL Credit Command Centre</h3>
+          <p>Interactive credit risk dashboard built for the APSSC-UKM Finance Challenge 2026 (case CFS10: FastShip). A to E credit grades, a Five Cs scorecard, credit limit and default simulators, staged approvals and automatic Amber and Red alerts. A presentation prototype, not an official DHL system.</p>
+          <ul><li>Five Cs scorecard</li><li>Limit & default simulators</li><li>Risk alerts</li><li>BM / EN · light / dark</li></ul>
+          <div class="acts"><a class="btn solid" href="https://aemishak.github.io/DHL-Credit-Command-Centre/" target="_blank" rel="noopener">Open demo ↗</a><a class="btn" href="https://github.com/aemishak/DHL-Credit-Command-Centre" target="_blank" rel="noopener">Source code</a></div>
+        </div>
+      </article>
+    </div>
   </section>
 
   <section id="skills">
